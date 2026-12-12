@@ -1,17 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { CheckCircle2, ChevronRight, ShieldCheck, TrendingDown, TrendingUp, Image as ImageIcon, Maximize2, X, Filter } from 'lucide-react';
+import { ChevronRight, ShieldCheck, TrendingDown, TrendingUp, Image as ImageIcon, Maximize2, X } from 'lucide-react';
 import { VERIFIED_CAMPAIGN_PROOFS, ProofItem } from '../data/proofsData';
 
-interface MetricPoint {
-  date: string;
-  value: number;
-  cost: string;
-  spend: string;
-}
-
 export const MetaInsightsSection: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'conversations' | 'roas' | 'cpl' | 'campaigns' | 'proofs'>('conversations');
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [activeTab, setActiveTab] = useState<'cpl' | 'campaigns' | 'proofs'>('cpl');
   const [selectedProof, setSelectedProof] = useState<ProofItem | null>(null);
   const [proofFilter, setProofFilter] = useState<'all' | 'ecommerce' | 'leads' | 'app' | 'google-ads' | 'overview'>('all');
 
@@ -83,39 +75,6 @@ export const MetaInsightsSection: React.FC = () => {
     frameId = requestAnimationFrame(updateCounters);
     return () => cancelAnimationFrame(frameId);
   }, [isInView, animTriggerKey]);
-
-  // Exact data from Page 12, 17, 20 of Meta Ads Manager reports
-  const dailyConversationData: MetricPoint[] = [
-    { date: '1 Apr', value: 21, cost: '₹22.10', spend: '₹464.10' },
-    { date: '4 Apr', value: 18, cost: '₹24.50', spend: '₹441.00' },
-    { date: '7 Apr', value: 32, cost: '₹18.40', spend: '₹588.80' },
-    { date: '11 Apr', value: 16, cost: '₹26.10', spend: '₹417.60' },
-    { date: '14 Apr', value: 24, cost: '₹21.00', spend: '₹504.00' },
-    { date: '17 Apr', value: 8, cost: '₹31.20', spend: '₹249.60' },
-    { date: '21 Apr', value: 26, cost: '₹19.80', spend: '₹514.80' },
-    { date: '25 Apr', value: 34, cost: '₹16.50', spend: '₹561.00' },
-    { date: '29 Apr', value: 20, cost: '₹22.00', spend: '₹440.00' },
-    { date: '3 May', value: 27, cost: '₹18.90', spend: '₹510.30' },
-    { date: '8 May', value: 14, cost: '₹25.80', spend: '₹361.20' },
-    { date: '12 May', value: 22, cost: '₹20.40', spend: '₹448.80' },
-    { date: '16 May', value: 19, cost: '₹23.10', spend: '₹438.90' },
-    { date: '20 May', value: 26, cost: '₹19.50', spend: '₹507.00' },
-    { date: '24 May', value: 36, cost: '₹15.20', spend: '₹547.20' },
-    { date: '28 May', value: 30, cost: '₹17.80', spend: '₹534.00' },
-    { date: '1 Jun', value: 31, cost: '₹16.90', spend: '₹523.90' },
-    { date: '4 Jun', value: 23, cost: '₹21.30', spend: '₹489.90' },
-    { date: '5 Jun', value: 15, cost: '₹27.93', spend: '₹418.95' }
-  ];
-
-  // Literal rupee data directly from Page 5 (Ram Dashboard) & Page 2 (Karpasaonline)
-  const roasCampaigns = [
-    { name: 'Ram eCommerce Campaign Alpha (Page 5)', spend: '₹2,01,263.22', revenue: '97 Purchases', roas: '₹2,074 CPA', purchases: 97, cpa: 'CPM ₹220.31 · 9.13L Impr' },
-    { name: 'Ram eCommerce Campaign Beta (Page 5)', spend: '₹1,97,897.84', revenue: '88 Purchases', roas: '₹2,248 CPA', purchases: 88, cpa: 'CPM ₹255.77 · 7.73L Impr' },
-    { name: 'Ram eCommerce Campaign Gamma (Page 5)', spend: '₹1,40,147.90', revenue: '69 Purchases', roas: '₹2,031 CPA', purchases: 69, cpa: 'CPM ₹142.33 · 9.84L Impr' },
-    { name: 'Ram eCommerce Campaign Delta (Page 5)', spend: '₹69,449.42', revenue: '43 Purchases', roas: '₹1,615 CPA', purchases: 43, cpa: 'CPM ₹304.12 · 2.28L Impr' },
-    { name: 'Ram eCommerce Campaign Epsilon (Page 5)', spend: '₹60,612.62', revenue: '38 Purchases', roas: '₹1,595 CPA', purchases: 38, cpa: 'CPM ₹208.04 · 2.91L Impr' },
-    { name: 'Karpasaonline Catalog Retargeting (Page 2)', spend: '₹2,767.06', revenue: '2,896 Adds to Cart', roas: '₹0.96 ATC', purchases: 89, cpa: '1.13L Reach · 1,132 Views' }
-  ];
 
   // Cost per lead benchmarks from pages 1, 14, 19, 25, 26, 34
   const cplBenchmarks = [
@@ -193,31 +152,6 @@ export const MetaInsightsSection: React.FC = () => {
       badge: '1.29M Impressions'
     }
   ];
-
-  // SVG Chart Geometry
-  const width = 800;
-  const height = 260;
-  const paddingX = 40;
-  const paddingY = 30;
-
-  const maxValue = Math.max(...dailyConversationData.map(d => d.value)) * 1.15;
-  const points = dailyConversationData.map((d, i) => {
-    const x = paddingX + (i / (dailyConversationData.length - 1)) * (width - paddingX * 2);
-    const y = height - paddingY - (d.value / maxValue) * (height - paddingY * 2);
-    return { x, y, ...d };
-  });
-
-  const pathD = points.reduce((acc, point, i, arr) => {
-    if (i === 0) return `M ${point.x} ${point.y}`;
-    const prev = arr[i - 1];
-    const cp1x = prev.x + (point.x - prev.x) / 2;
-    const cp1y = prev.y;
-    const cp2x = prev.x + (point.x - prev.x) / 2;
-    const cp2y = point.y;
-    return `${acc} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${point.x} ${point.y}`;
-  }, '');
-
-  const areaD = `${pathD} L ${points[points.length - 1].x} ${height - paddingY} L ${points[0].x} ${height - paddingY} Z`;
 
   return (
     <section
@@ -312,26 +246,6 @@ export const MetaInsightsSection: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
           <div className="flex items-center gap-1.5 p-1 bg-[#121214] border border-[#222227] rounded-xl overflow-x-auto max-w-full">
             <button
-              onClick={() => setActiveTab('conversations')}
-              className={`px-4 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                activeTab === 'conversations'
-                  ? 'bg-[#E60023] text-white shadow-[0_0_15px_rgba(230,0,35,0.4)]'
-                  : 'text-[#858585] hover:text-[#F5F5F5]'
-              }`}
-            >
-              1. Lead &amp; Conversation Velocity Graph
-            </button>
-            <button
-              onClick={() => setActiveTab('roas')}
-              className={`px-4 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap ${
-                activeTab === 'roas'
-                  ? 'bg-[#E60023] text-white shadow-[0_0_15px_rgba(230,0,35,0.4)]'
-                  : 'text-[#858585] hover:text-[#F5F5F5]'
-              }`}
-            >
-              2. eCommerce Purchases &amp; ATC (Page 5 &amp; 2)
-            </button>
-            <button
               onClick={() => setActiveTab('cpl')}
               className={`px-4 py-2 text-xs font-bold rounded-lg transition-all cursor-pointer whitespace-nowrap ${
                 activeTab === 'cpl'
@@ -339,7 +253,7 @@ export const MetaInsightsSection: React.FC = () => {
                   : 'text-[#858585] hover:text-[#F5F5F5]'
               }`}
             >
-              3. Cost-Per-Lead (CPL) Benchmarks
+              1. Cost-Per-Lead (CPL) Benchmarks
             </button>
             <button
               onClick={() => setActiveTab('campaigns')}
@@ -349,7 +263,7 @@ export const MetaInsightsSection: React.FC = () => {
                   : 'text-[#858585] hover:text-[#F5F5F5]'
               }`}
             >
-              4. Verified Campaign Ledger
+              2. Verified Campaign Ledger
             </button>
             <button
               onClick={() => setActiveTab('proofs')}
@@ -360,7 +274,7 @@ export const MetaInsightsSection: React.FC = () => {
               }`}
             >
               <ImageIcon className="w-3.5 h-3.5" />
-              <span>5. Live Proof Screenshots ({VERIFIED_CAMPAIGN_PROOFS.length})</span>
+              <span>3. Live Proof Screenshots ({VERIFIED_CAMPAIGN_PROOFS.length})</span>
             </button>
           </div>
 
@@ -370,245 +284,7 @@ export const MetaInsightsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* TAB 1: Animated Interactive Spline Chart (Auto-draws on screen entrance) */}
-        {activeTab === 'conversations' && (
-          <div className="p-6 sm:p-8 rounded-2xl bg-[#121214] border border-[#222227] shadow-2xl relative animate-fadeIn">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-              <div>
-                <span className="text-xs uppercase tracking-widest text-[#858585] font-mono-numbers">
-                  Campaign Analytics · Performance Overview
-                </span>
-                <h3 className="font-display font-bold text-xl sm:text-2xl text-[#F5F5F5] mt-1 flex items-center gap-3">
-                  <span>Messaging Conversations Inbound Velocity</span>
-                  <span className="text-xs px-2.5 py-1 rounded-full bg-[#E60023]/20 border border-[#E60023]/40 text-[#FF1E38] font-mono-numbers">
-                    +550.9% 66-Day Trajectory
-                  </span>
-                </h3>
-              </div>
-
-              {/* Tooltip display or summary */}
-              <div className="px-4 py-2 rounded-xl bg-[#0B0B0C] border border-[#26262B] text-xs font-mono-numbers flex items-center gap-4">
-                <div>
-                  <span className="text-[#858585] block text-[10px]">INSPECTING</span>
-                  <span className="text-[#CCFF00] font-bold">
-                    {hoveredIndex !== null ? dailyConversationData[hoveredIndex].date : 'Daily Inbound Leads'}
-                  </span>
-                </div>
-                <div className="border-l border-[#26262B] pl-4">
-                  <span className="text-[#858585] block text-[10px]">AVG COST / RESULT</span>
-                  <span className="text-[#F5F5F5] font-bold">
-                    {hoveredIndex !== null ? dailyConversationData[hoveredIndex].cost : '₹25.16'}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* SVG Interactive Chart with Viewport Trigger Key */}
-            <div className="relative w-full aspect-[16/7] sm:aspect-[21/8] bg-[#0E0E10] rounded-xl border border-[#1F1F24] p-2 sm:p-4 overflow-hidden">
-              {/* Grid lines */}
-              <div className="absolute inset-x-8 top-1/4 border-b border-[#1A1A1E] border-dashed" />
-              <div className="absolute inset-x-8 top-2/4 border-b border-[#1A1A1E] border-dashed" />
-              <div className="absolute inset-x-8 top-3/4 border-b border-[#1A1A1E] border-dashed" />
-
-              <svg
-                key={`chart-key-${animTriggerKey}`}
-                viewBox={`0 0 ${width} ${height}`}
-                className="w-full h-full overflow-visible"
-              >
-                <defs>
-                  <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#E60023" stopOpacity="0.45" />
-                    <stop offset="60%" stopColor="#FF1E38" stopOpacity="0.15" />
-                    <stop offset="100%" stopColor="#CCFF00" stopOpacity="0.0" />
-                  </linearGradient>
-
-                  <linearGradient id="strokeGradient" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#CCFF00" />
-                    <stop offset="45%" stopColor="#FF1E38" />
-                    <stop offset="100%" stopColor="#E60023" />
-                  </linearGradient>
-
-                  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-                    <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor="#FF1E38" floodOpacity="0.6" />
-                  </filter>
-                </defs>
-
-                {/* Animated Gradient Area */}
-                <path
-                  d={areaD}
-                  fill="url(#areaGradient)"
-                  className="transition-opacity duration-700 ease-out animate-fadeIn"
-                />
-
-                {/* Animated Stroke Path with on-screen entrance */}
-                <path
-                  d={pathD}
-                  fill="none"
-                  stroke="url(#strokeGradient)"
-                  strokeWidth="3.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  filter="url(#glow)"
-                  style={{
-                    strokeDasharray: 2000,
-                    strokeDashoffset: 2000,
-                    animation: 'drawChart 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards'
-                  }}
-                />
-
-                {/* Data Points with Hover Detection */}
-                {points.map((pt, i) => {
-                  const isHovered = hoveredIndex === i;
-                  return (
-                    <g key={pt.date} className="cursor-pointer">
-                      <circle
-                        cx={pt.x}
-                        cy={pt.y}
-                        r="14"
-                        fill="transparent"
-                        onMouseEnter={() => setHoveredIndex(i)}
-                        onMouseLeave={() => setHoveredIndex(null)}
-                      />
-
-                      <circle
-                        cx={pt.x}
-                        cy={pt.y}
-                        r={isHovered ? 6 : 3.5}
-                        fill={isHovered ? '#CCFF00' : '#FF1E38'}
-                        stroke="#0B0B0C"
-                        strokeWidth="2"
-                        className="transition-all duration-200"
-                      />
-
-                      {/* Tooltip on hover */}
-                      {isHovered && (
-                        <g transform={`translate(${pt.x}, ${pt.y - 45})`}>
-                          <rect
-                            x="-50"
-                            y="-10"
-                            width="100"
-                            height="38"
-                            rx="6"
-                            fill="#0B0B0C"
-                            stroke="#E60023"
-                            strokeWidth="1.5"
-                            filter="drop-shadow(0 4px 12px rgba(0,0,0,0.8))"
-                          />
-                          <text
-                            x="0"
-                            y="6"
-                            textAnchor="middle"
-                            fill="#F5F5F5"
-                            fontSize="11"
-                            fontWeight="bold"
-                            fontFamily="monospace"
-                          >
-                            {pt.value} Inbounds
-                          </text>
-                          <text
-                            x="0"
-                            y="20"
-                            textAnchor="middle"
-                            fill="#CCFF00"
-                            fontSize="9"
-                            fontFamily="monospace"
-                          >
-                            {pt.cost} / lead
-                          </text>
-                        </g>
-                      )}
-                    </g>
-                  );
-                })}
-              </svg>
-
-              <style>{`
-                @keyframes drawChart {
-                  to {
-                    strokeDashoffset: 0;
-                  }
-                }
-              `}</style>
-            </div>
-
-            {/* X-axis date labels */}
-            <div className="flex justify-between items-center text-[10px] sm:text-xs font-mono-numbers text-[#858585] mt-3 px-2">
-              <span>1 Apr (Campaign Launch)</span>
-              <span>17 Apr</span>
-              <span>4 May (Scale Phase)</span>
-              <span>20 May</span>
-              <span>5 Jun (Sustained Peak)</span>
-            </div>
-
-            {/* Bottom Insight Footer */}
-            <div className="mt-6 pt-6 border-t border-[#1F1F24] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-              <div className="flex items-center gap-2 text-[#858585]">
-                <CheckCircle2 className="w-4 h-4 text-[#CCFF00]" />
-                <span>Source: Live Campaign Export (1,139 total messaging leads at ₹25.16 average)</span>
-              </div>
-              <span className="text-[#CCFF00] font-mono-numbers">Account ID: Verified Active</span>
-            </div>
-          </div>
-        )}
-
-        {/* TAB 2: eCommerce Purchases & Karpasaonline */}
-        {activeTab === 'roas' && (
-          <div className="p-6 sm:p-8 rounded-2xl bg-[#121214] border border-[#222227] shadow-2xl animate-fadeIn">
-            <div className="mb-6">
-              <span className="text-xs uppercase tracking-widest text-[#858585] font-mono-numbers">
-                Page 5 (Ram Dashboard) &amp; Page 2 Verified Purchases
-              </span>
-              <h3 className="font-display font-bold text-2xl text-[#F5F5F5] mt-1">
-                ₹7,86,360.71 Spend Driving 390+ Verified Purchases &amp; 2,896 Adds to Cart
-              </h3>
-            </div>
-
-            <div className="space-y-4">
-              {roasCampaigns.map((camp, idx) => (
-                <div
-                  key={camp.name}
-                  className="p-5 rounded-xl bg-[#0E0E10] border border-[#1F1F24] hover:border-[#E60023]/60 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
-                >
-                  <div className="space-y-1">
-                    <span className="text-xs font-mono-numbers text-[#858585]">
-                      Campaign {idx + 1}
-                    </span>
-                    <h4 className="font-display font-bold text-base text-[#F5F5F5]">
-                      {camp.name}
-                    </h4>
-                    <div className="flex items-center gap-4 text-xs font-mono-numbers text-[#858585]">
-                      <span>Spend: {camp.spend}</span>
-                      <span>·</span>
-                      <span>Purchases: {camp.purchases}</span>
-                      <span>·</span>
-                      <span>CPA: {camp.cpa}</span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between md:justify-end gap-6 border-t md:border-t-0 pt-3 md:pt-0 border-[#1F1F24]">
-                    <div>
-                      <span className="text-[10px] uppercase tracking-wider text-[#858585] block">
-                        Verified Outcome
-                      </span>
-                      <span className="font-display font-bold text-lg text-[#F5F5F5] font-mono-numbers">
-                        {camp.revenue}
-                      </span>
-                    </div>
-
-                    <div className="px-4 py-2 rounded-xl bg-[#E60023]/20 border border-[#E60023] text-center min-w-[100px]">
-                      <span className="text-[10px] uppercase text-[#FF4D64] block font-mono-numbers">Efficiency</span>
-                      <span className="font-display font-extrabold text-sm sm:text-base text-[#CCFF00] font-mono-numbers">
-                        {camp.roas}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* TAB 3: Cost Per Lead Benchmarks */}
+        {/* TAB 1: Cost Per Lead Benchmarks */}
         {activeTab === 'cpl' && (
           <div className="p-6 sm:p-8 rounded-2xl bg-[#121214] border border-[#222227] shadow-2xl animate-fadeIn">
             <div className="mb-6">

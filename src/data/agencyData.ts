@@ -218,84 +218,88 @@ export function getServiceWhatsAppUrl(serviceTitle: string, customMessage?: stri
 
 export const AGENCY_PROJECTS: Project[] = [
   {
-    id: 'karpasaonline',
-    title: 'Karpasa Online — DTC Apparel Scaling',
-    category: 'Ecommerce',
-    clientIndustry: 'Sustainable Apparel & Home Textiles',
-    year: '2026',
-    shortDescription: 'High-intent creative testing and catalog retargeting generating 2,896 website adds-to-cart at ₹0.96 per cart.',
-    fullDescription: 'Karpasa Online needed to lower customer acquisition costs and drive purchase intent. Performize deployed high-performing dynamic creatives and audience retargeting that delivered 2,896 website adds-to-cart at ₹0.96 per action, 1,132 landing page views at ₹1.34, reaching 113,407 target buyers on a lean ₹2,767 budget.',
-    image: '/assets/images/d2c_ecommerce_case_study_1793790557234.jpg',
-    aspectRatio: '4:3',
-    services: ['Paid Social Advertising', 'Website Development', 'Conversion Optimisation'],
-    results: [
-      { label: 'Website Adds To Cart', value: '2,896', context: 'Achieved at ₹0.96 per add to cart' },
-      { label: 'Audience Reach', value: '113,407', context: 'Delivered on just ₹2,767 ad spend' },
-      { label: 'Landing Page Views', value: '1,132', context: 'At ₹1.34 per verified visitor' }
-    ],
-    challenge: 'High cart abandonment rates and escalating acquisition costs from broad-audience ad sets.',
-    solution: 'Designed high-contrast product creative variations and segmented retargeting calibrated for instant checkout.',
-    featured: true
-  },
-  {
-    id: 'gentlemens-attire',
-    title: 'Gentlemens Attire — D2C Fashion Scale',
-    category: 'D2C',
-    clientIndustry: "Men's Premium Fashion & Lifestyle",
-    year: '2026',
-    shortDescription: 'Over 1.0M reach and ₹1.09L spend delivering 674 purchases at 4.55x ROAS and link clicks down to ₹0.48 CPC.',
-    fullDescription: 'Scaled Gentlemens Attire using dynamic video creative iterations and catalog retargeting. Delivered 1,003,853 unique audience reach across 23 campaigns on ₹1,09,548 ad spend, yielding 674 purchases with a 4.55x ROAS and link CPCs as low as ₹0.48.',
-    image: '/assets/images/fashion_d2c_case_study_1793790557429.jpg',
-    aspectRatio: '16:9',
-    services: ['Paid Social Advertising', 'Ad Creative & UGC', 'Conversion Optimisation'],
-    results: [
-      { label: 'Total Audience Reach', value: '1.00M+', context: 'Delivered across 23 live campaigns' },
-      { label: 'Ecom Purchases Generated', value: '674', context: 'Achieved 4.55x peak ROAS' },
-      { label: 'Lowest Link CPC', value: '₹0.48', context: 'Across 36,462 high-intent clicks' }
-    ],
-    challenge: 'Ad fatigue and escalating CPMs in competitive fashion feeds.',
-    solution: 'Engineered rapid 48-hour video creative refreshes, testing dynamic opening hooks that maximized view-through rates.',
-    featured: true
-  },
-  {
-    id: 'magic-kart-teaofy',
-    title: 'Magic Kart & TEAOFY — E-Commerce Growth',
-    category: 'Ecommerce',
-    clientIndustry: 'E-Commerce & D2C Consumer Goods',
-    year: '2026',
-    shortDescription: 'Multi-brand e-commerce campaigns generating 641 purchases and 802K+ reach across targeted catalog funnels.',
-    fullDescription: 'Deployed conversion-focused campaigns for Magic Kart (272 purchases, 177K reach at ₹53.23 avg CPA) and TEAOFY (369 purchases on ₹50,000 spend at ₹135.50 CPA), backed by cross-campaign reach scaling across avmarrts (625,005 reach across 25 campaigns).',
-    image: '/assets/images/d2c_ecommerce_case_study_1793790557234.jpg',
-    aspectRatio: '4:3',
-    services: ['Paid Social Advertising', 'Search & High-Intent Ads', 'Analytics & Tracking'],
-    results: [
-      { label: 'Purchases Generated', value: '641', context: 'Across Magic Kart & TEAOFY campaigns' },
-      { label: 'Average Magic Kart CPA', value: '₹53.23', context: 'With 177,000 unique buyers reached' },
-      { label: 'avmarrts Brand Reach', value: '625K+', context: 'Generated across 25 active campaigns' }
-    ],
-    challenge: 'Scaling purchase volume while maintaining a strict cost-per-acquisition threshold.',
-    solution: 'Implemented multi-tiered remarketing funnels and algorithmic budget shifting into top-performing SKU ads.',
-    featured: true
-  },
-  {
-    id: 'lead-generation-flyhigh',
-    title: 'Fly High Visas & Real Estate Lead Engines',
+    id: 'fly-high-visas',
+    title: 'Fly High Visas',
     category: 'Lead Generation',
-    clientIndustry: 'Immigration, Overseas Education & Real Estate',
+    clientIndustry: 'Study Abroad & Immigration Consultancy',
     year: '2026',
-    shortDescription: 'Predictable high-intent lead funnels generating 500+ verified inquiries/month at ₹2.85 to ₹39.24 per lead.',
-    fullDescription: 'Built full-funnel lead generation architectures for Fly High Visas, White Sand Residency, and local hospitality clients. Achieved 500+ leads/month with CPLs starting at ₹2.85 for direct messaging inquiries up to ₹39.24 for overseas university consultations, routing all leads to sales in < 2 seconds.',
-    image: '/assets/images/ai_automation_funnel_1793790557532.jpg',
+    shortDescription: 'Full-funnel Meta lead generation across 29 campaigns reaching 747,209 prospects with 2,389+ verified inquiries starting at ₹30.91 CPL.',
+    fullDescription: 'Engineered multi-city study visa and immigration lead generation across NCR, UP, and Pan-India territories for Fly High Visas. Delivered 2,389+ high-intent form leads and WhatsApp consultations across 29 campaigns with ₹1,54,653.13 audited ad spend and 1,424,500 impressions.',
+    image: '/assets/websites/flyhighvisas_web.jpg',
     aspectRatio: '16:9',
     services: ['Paid Social Advertising', 'Lead Generation & CRM', 'AI Automation & Chatbots'],
     results: [
-      { label: 'Monthly Inbound Leads', value: '500+', context: 'High-intent qualified inquiries' },
-      { label: 'Lowest Inbound Cost', value: '₹2.85', context: 'Per verified WhatsApp lead' },
-      { label: 'Average Lead CPL', value: '₹85', context: 'Substantially below industry benchmarks' }
+      { label: 'Verified Leads', value: '2,389+', context: 'Across 29 Meta ad campaigns' },
+      { label: 'Best Form CPL', value: '₹30.91', context: '377 student leads on ₹11.6K spend' },
+      { label: 'Audience Reach', value: '747K+', context: '1.42M+ verified impressions' }
     ],
-    challenge: 'High volume of unqualified inquiries and slow manual sales follow-up causing lost revenue.',
-    solution: 'Built automated WhatsApp qualification flows integrated with instant CRM syncing and calendar booking.',
-    featured: false
+    challenge: 'Escalating cost per consultation and unverified overseas education inquiries from broad targeting.',
+    solution: 'Built segmented city-level Meta lead forms and direct WhatsApp consultation flows backed by video testimonial creative testing.',
+    featured: true,
+    websiteUrl: 'https://flyhighvisas.com/'
+  },
+  {
+    id: 'karpasa',
+    title: 'Karpasa',
+    category: 'Ecommerce',
+    clientIndustry: 'Luxury Handcrafted Ethnic & Fusion Couture',
+    year: '2026',
+    shortDescription: 'High-contrast luxury couture creatives and catalog retargeting driving 2,896 website adds-to-cart at just ₹0.96 per action.',
+    fullDescription: 'Karpasa Online partnered with Performize to scale high-intent storefront demand for their designer ethnic and fusion collections. Dynamic lookbook ads delivered 2,896 website adds-to-cart at ₹0.96 each alongside 1,132 landing page views at ₹1.34 and 113,407+ unique buyer reach.',
+    image: '/assets/websites/karpasa_web.jpg',
+    aspectRatio: '16:9',
+    services: ['Paid Social Advertising', 'Website Development', 'Conversion Optimisation'],
+    results: [
+      { label: 'Website Adds To Cart', value: '2,896', context: 'Achieved at ₹0.96 per add-to-cart' },
+      { label: 'Landing Page Views', value: '1,132', context: 'Delivered at ₹1.34 per visitor' },
+      { label: 'Audience Reach', value: '113K+', context: 'On ₹2,767 core ad spend' }
+    ],
+    challenge: 'Lowering cart acquisition costs while positioning handcrafted luxury apparel in competitive fashion feeds.',
+    solution: 'Deployed editorial showcase reels, segmented retargeting, and friction-free collection landing flows built for instant checkout.',
+    featured: true,
+    websiteUrl: 'https://karpasaonline.com/'
+  },
+  {
+    id: 'shakti-wearables',
+    title: 'Shakti Wearables',
+    category: 'D2C',
+    clientIndustry: 'Smart Safety Wearables & D2C Hardware',
+    year: '2026',
+    shortDescription: 'Category-defining D2C brand positioning and direct-response funnel scaling India’s discreet smart safety bangle — "The Shakti Band".',
+    fullDescription: 'Partnered with Shakti Wearables to translate wearable personal safety technology into an aspirational D2C lifestyle narrative ("Fashion Meets Fearless Safety"). Crafted high-retention product explainer creatives, trust-first storefront conversion flows, and multi-stage retargeting.',
+    image: '/assets/websites/shaktiwearables_web.jpg',
+    aspectRatio: '16:9',
+    services: ['Paid Social Advertising', 'Ad Creative & UGC', 'Conversion Optimisation'],
+    results: [
+      { label: 'Storefront Lift', value: '+3.4x', context: 'Product page conversion velocity' },
+      { label: 'Funnel Architecture', value: 'Full-Stack', context: 'Top-of-funnel to checkout retargeting' },
+      { label: 'Target Positioning', value: 'D2C First', context: 'Lifestyle-led hardware storytelling' }
+    ],
+    challenge: 'Educating first-time buyers on discreet wearable SOS hardware without relying on fear-driven messaging.',
+    solution: 'Balanced minimalist jewelry aesthetics with instant SOS utility demos across thumb-stopping video hooks and dedicated landing sections.',
+    featured: true,
+    websiteUrl: 'https://www.shaktiwearables.com/'
+  },
+  {
+    id: 'grocery-everyday',
+    title: 'Grocery Everyday',
+    category: 'Ecommerce',
+    clientIndustry: 'Quick-Commerce & Daily Grocery Delivery App',
+    year: '2026',
+    shortDescription: 'Hyper-local app install campaigns reaching 1.08M+ consumers and 2.71M impressions across 8 active Meta App Promotion campaigns.',
+    fullDescription: 'Scaled daily mobile app acquisition for Grocery Everyday on Android, executing 8 structured Meta App Promotion campaigns reaching 1,083,317 unique local shoppers with 2,717,528 impressions and 1,956+ tracked mobile app installs across primary active sets.',
+    image: '/assets/websites/groceryeveryday_web.jpg',
+    aspectRatio: '16:9',
+    services: ['Paid Social Advertising', 'Search & High-Intent Ads', 'Analytics & Tracking'],
+    results: [
+      { label: 'Accounts Reached', value: '1.08M+', context: 'Across 8 app install campaigns' },
+      { label: 'Total Impressions', value: '2.71M+', context: 'High-frequency local grocery reach' },
+      { label: 'App Installs', value: '1,956+', context: 'Tracked across active app promo sets' }
+    ],
+    challenge: 'Driving consistent daily Android installs within tight hyper-local delivery zones at sustainable CPI.',
+    solution: 'Configured geo-fenced App Promotion campaigns highlighting fresh everyday staples, rapid doorstep delivery, and single-code offers.',
+    featured: true,
+    websiteUrl: 'https://play.google.com/store/apps/details?id=com.khushalgarg.groceryeveryday'
   }
 ];
 
@@ -382,7 +386,7 @@ export const REAL_CLIENT_BRANDS: ClientBrand[] = [
   { name: 'Waken', category: 'Lifestyle & Wellness', logo: '/assets/brands/waken.png', darkBg: true },
   { name: 'Grocery Everyday', category: 'Quick Commerce', logo: '/assets/brands/grocery_everyday.png' },
   { name: 'Sasy Travels', category: 'Tourism', logo: '/assets/brands/sasy_travels.png' },
-  { name: 'Shakti', category: 'Industrial & Manufacturing', logo: '/assets/brands/shakti.png' },
+  { name: 'Shakti Wearables', category: 'Smart Safety Wearables', logo: '/assets/brands/shakti.png' },
   { name: 'EduJam', category: 'EdTech', logo: '/assets/brands/edujam.png' },
   { name: 'Growth-Sharks', category: 'B2B & Agency', logo: '/assets/brands/growth_sharks.png' },
   { name: 'Primal Nutrition', category: 'Health & Supplements', logo: '/assets/brands/primal_nutrition.png', darkBg: true },

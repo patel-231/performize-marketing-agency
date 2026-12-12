@@ -1,4 +1,4 @@
-export type PageView = 'home' | 'work' | 'services' | 'insights' | 'about' | 'contact' | 'case-studies';
+export type PageView = 'home' | 'results' | 'services' | 'insights' | 'about' | 'contact';
 
 export interface ReportMetricTrend {
   period: string;
@@ -39,6 +39,8 @@ export interface CaseStudyReport {
   };
   screenshot?: {
     image?: string;
+    images?: string[];
+    websiteScreenshot?: string;
     caption: string;
     dimensions?: string;
     anonymizedAdSets: {

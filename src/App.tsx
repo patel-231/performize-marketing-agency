@@ -13,14 +13,13 @@ import { MetaInsightsSection } from './components/MetaInsightsSection';
 import { ROICalculatorSection } from './components/ROICalculatorSection';
 import { CTASection } from './components/CTASection';
 import { Footer } from './components/Footer';
-import { WorkPage } from './components/WorkPage';
 import { ServicesPage } from './components/ServicesPage';
 import { AboutPage } from './components/AboutPage';
 import { ContactPage } from './components/ContactPage';
 import { ProjectDetailModal } from './components/ProjectDetailModal';
 import { EnquiryModal } from './components/EnquiryModal';
 import { ShowreelModal } from './components/ShowreelModal';
-import { CaseStudiesPage } from './components/CaseStudiesPage';
+import { ResultsPage } from './components/ResultsPage';
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageView>('home');
@@ -74,14 +73,13 @@ export default function App() {
           <>
             <HeroSection
               onStartProject={() => handleOpenEnquiry()}
-              onExploreWork={() => navigateTo('work')}
+              onExploreResults={() => navigateTo('results')}
               onOpenShowreel={() => setIsShowreelOpen(true)}
             />
             <BrandIntroSection onLearnMore={() => navigateTo('about')} />
             <SelectedWorkSection
               onSelectProject={(p) => setSelectedProject(p)}
-              onViewAllWork={() => navigateTo('work')}
-              onOpenCaseStudies={() => navigateTo('case-studies')}
+              onOpenResults={() => navigateTo('results')}
             />
             {/* Audited Campaign Performance & Animated Data Graph */}
             <MetaInsightsSection />
@@ -97,16 +95,8 @@ export default function App() {
           </>
         )}
 
-        {currentPage === 'work' && (
-          <WorkPage
-            onSelectProject={(p) => setSelectedProject(p)}
-            onOpenEnquiry={() => handleOpenEnquiry()}
-            onNavigateToCaseStudies={() => navigateTo('case-studies')}
-          />
-        )}
-
-        {currentPage === 'case-studies' && (
-          <CaseStudiesPage
+        {currentPage === 'results' && (
+          <ResultsPage
             onBackToHome={() => navigateTo('home')}
             onOpenEnquiry={(title) => handleOpenEnquiry(title)}
           />

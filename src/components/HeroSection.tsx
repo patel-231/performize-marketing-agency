@@ -5,13 +5,13 @@ import gsap from 'gsap';
 
 interface HeroSectionProps {
   onStartProject: () => void;
-  onExploreWork: () => void;
+  onExploreResults: () => void;
   onOpenShowreel: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   onStartProject,
-  onExploreWork,
+  onExploreResults,
   onOpenShowreel
 }) => {
   const heroRef = useRef<HTMLElement>(null);
@@ -162,11 +162,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </a>
 
                 <button
-                  onClick={onExploreWork}
+                  onClick={onExploreResults}
                   data-cursor="project"
                   className="px-6 py-4 rounded-xl bg-[#121214] hover:bg-[#1A1A1E] text-[#F5F5F5] border border-[#26262B] hover:border-[#CCFF00]/50 font-display font-semibold text-xs tracking-wider uppercase transition-all duration-300 flex items-center gap-2 cursor-pointer active:scale-95"
                 >
-                  <span>Explore Work</span>
+                  <span>View Results</span>
                   <span className="w-1.5 h-1.5 rounded-full bg-[#CCFF00]" />
                 </button>
               </div>
