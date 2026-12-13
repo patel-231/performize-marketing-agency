@@ -1,26 +1,25 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 @theme {
   --font-display: 'Outfit', sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-code: 'Space Grotesk', 'JetBrains Mono', monospace;
   
-  --color-obsidian: #0B0B0C;
-  --color-surface: #121214;
-  --color-surface-hover: #1A1A1E;
+  --color-canvas: #FAFAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F4F6FA;
   --color-crimson: #E60023;
   --color-crimson-bright: #FF1E38;
-  --color-electric: #CCFF00;
-  --color-light: #F5F5F5;
-  --color-muted: #858585;
+  --color-emerald: #059669;
+  --color-cobalt: #2563EB;
+  --color-ink: #0F172A;
+  --color-muted: #64748B;
 }
 
 body {
   font-family: var(--font-body);
-  background-color: #0B0B0C;
-  color: #F5F5F5;
+  background-color: #FAFAFC;
+  color: #0F172A;
 }
 
 .font-display {
@@ -34,33 +33,33 @@ body {
 
 /* Custom smooth scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0B0C;
+  background: #F1F5F9;
 }
 ::-webkit-scrollbar-thumb {
-  background: #26262B;
-  border-radius: 3px;
+  background: #CBD5E1;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #E60023;
 }
 
-/* Noise overlay for cinematic tactile agency atmosphere */
+/* Subtle architectural grid dots for tactile light atmosphere */
 .bg-noise {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 0);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
 /* Kinetic glow gradient */
 .glow-crimson {
-  box-shadow: 0 0 50px -10px rgba(230, 0, 35, 0.35);
+  box-shadow: 0 12px 35px -8px rgba(230, 0, 35, 0.25);
 }
 
 .glow-electric {
-  box-shadow: 0 0 40px -10px rgba(204, 255, 0, 0.3);
+  box-shadow: 0 12px 32px -8px rgba(5, 150, 105, 0.2);
 }
 
 /* Text balance utility */

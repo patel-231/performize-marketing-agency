@@ -9,26 +9,26 @@ interface ServicesPageProps {
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({ onEnquireForService }) => {
   return (
-    <div className="pt-32 pb-24 bg-[#0B0B0C] min-h-screen">
+    <div className="pt-32 pb-24 bg-[#FAFAFC] min-h-screen text-[#0F172A]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="border-b border-[#1F1F24] pb-12 mb-16"
+          className="border-b border-[#E2E8F0] pb-12 mb-16"
         >
-          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[#CCFF00] font-semibold mb-3">
+          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.24em] text-[#059669] font-semibold mb-3">
             <span>Capabilities &amp; Disciplines</span>
-            <span className="text-[#858585]">/ 9 Services</span>
+            <span className="text-[#64748B]">/ 9 Services</span>
           </div>
-          <h1 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl text-[#F5F5F5] uppercase tracking-tight text-balance">
+          <h1 className="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl text-[#0F172A] uppercase tracking-tight text-balance">
             Comprehensive Growth Infrastructure.{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E60023] via-[#FF1E38] to-[#FF4D64]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#E60023] via-[#FF1E38] to-[#F43F5E]">
               Zero Friction.
             </span>
           </h1>
-          <p className="mt-6 text-base sm:text-xl text-[#858585] max-w-2xl font-light leading-relaxed">
+          <p className="mt-6 text-base sm:text-xl text-[#475569] max-w-2xl font-normal leading-relaxed">
             From creative direction and bespoke web development to algorithmic paid acquisition and AI-driven CRM automation, we deploy the entire modern marketing stack under one roof.
           </p>
         </motion.div>
@@ -42,31 +42,31 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onEnquireForService 
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-              className="p-8 rounded-2xl bg-[#121214] border border-[#222227] hover:border-[#E60023]/70 transition-all duration-300 flex flex-col justify-between group shadow-xl hover:shadow-[0_10px_30px_rgba(230,0,35,0.15)]"
+              className="p-8 rounded-2xl bg-white border border-[#E2E8F0] hover:border-[#E60023]/60 transition-all duration-300 flex flex-col justify-between group shadow-sm hover:shadow-[0_14px_32px_rgba(15,23,42,0.08)]"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono-numbers text-xs font-bold text-[#858585] group-hover:text-[#CCFF00] transition-colors">
+                  <span className="font-mono-numbers text-xs font-bold text-[#64748B] group-hover:text-[#E60023] transition-colors">
                     {s.number}
                   </span>
-                  <span className="text-[10px] uppercase font-mono-numbers tracking-widest text-[#CCFF00] bg-[#1A1A1E] px-2.5 py-1 rounded border border-[#26262B]">
+                  <span className="text-[10px] uppercase font-mono-numbers tracking-widest text-[#047857] bg-[#ECFDF5] px-2.5 py-1 rounded border border-[#A7F3D0] font-semibold">
                     {s.impactMetric} {s.impactLabel.split(' ')[0]}
                   </span>
                 </div>
 
-                <h3 className="font-display font-bold text-xl text-[#F5F5F5] group-hover:text-[#FF1E38] transition-colors mb-3">
+                <h3 className="font-display font-bold text-xl text-[#0F172A] group-hover:text-[#E60023] transition-colors mb-3">
                   {s.title}
                 </h3>
 
-                <p className="text-xs sm:text-sm text-[#858585] leading-relaxed mb-6">
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-6">
                   {s.shortDescription}
                 </p>
 
                 {/* Deliverables */}
-                <div className="space-y-2 border-t border-[#1F1F24] pt-4 mb-6">
+                <div className="space-y-2 border-t border-[#E2E8F0] pt-4 mb-6">
                   {s.deliverables.map((d) => (
-                    <div key={d} className="flex items-start gap-2 text-xs text-[#858585]">
-                      <Check className="w-3.5 h-3.5 text-[#CCFF00] shrink-0 mt-0.5" />
+                    <div key={d} className="flex items-start gap-2 text-xs text-[#475569]">
+                      <Check className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
                       <span>{d}</span>
                     </div>
                   ))}
@@ -79,16 +79,16 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onEnquireForService 
                   href={getServiceWhatsAppUrl(s.title, s.whatsappMessage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-[#0B0B0C] font-display font-black text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(37,211,102,0.3)] active:scale-95"
+                  className="w-full py-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white font-display font-bold text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(22,163,74,0.22)] active:scale-95"
                 >
-                  <MessageCircle className="w-4 h-4 fill-[#0B0B0C]" />
+                  <MessageCircle className="w-4 h-4 fill-white" />
                   <span>Discuss on WhatsApp</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
 
                 <button
                   onClick={() => onEnquireForService(s.title)}
-                  className="w-full py-2.5 rounded-xl bg-[#1A1A1E] group-hover:bg-[#E60023] text-[#F5F5F5] group-hover:text-white font-display font-semibold text-[11px] uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95"
+                  className="w-full py-2.5 rounded-xl bg-[#F4F6FA] group-hover:bg-[#E60023] text-[#0F172A] group-hover:text-white border border-[#E2E8F0] group-hover:border-[#E60023] font-display font-semibold text-[11px] uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-xs active:scale-95"
                 >
                   <span>Enquire For {s.title}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />

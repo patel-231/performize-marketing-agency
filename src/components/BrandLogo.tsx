@@ -99,11 +99,11 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       {/* Brand Typography */}
       <div className="flex flex-col justify-center">
         <div className={`font-display font-bold leading-none tracking-tight ${textSizes[size]}`}>
-          <span className="text-[#F5F5F5]">Perform</span>
+          <span className="text-[#0F172A]">Perform</span>
           <span className="text-[#E60023]">ize</span>
         </div>
         {showSubtitle && (
-          <span className={`font-medium uppercase text-[#858585] mt-1 ${subSizes[size]}`}>
+          <span className={`font-semibold uppercase text-[#64748B] mt-1 ${subSizes[size]}`}>
             Marketing Agency
           </span>
         )}

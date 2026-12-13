@@ -17,33 +17,33 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
   if (!project) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-black/85 backdrop-blur-md animate-fadeIn overflow-y-auto">
-      <div className="relative w-full max-w-4xl max-h-[90vh] bg-[#121214] border border-[#26262B] rounded-2xl shadow-2xl overflow-y-auto my-auto text-[#F5F5F5]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 bg-slate-900/60 backdrop-blur-md animate-fadeIn overflow-y-auto">
+      <div className="relative w-full max-w-4xl max-h-[90vh] bg-white border border-[#E2E8F0] rounded-2xl shadow-2xl overflow-y-auto my-auto text-[#0F172A]">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 z-20 w-10 h-10 rounded-full bg-[#1A1A1E] hover:bg-[#E60023] text-[#F5F5F5] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute top-5 right-5 z-20 w-10 h-10 rounded-full bg-white/95 hover:bg-[#E60023] text-[#0F172A] hover:text-white border border-[#E2E8F0] flex items-center justify-center transition-colors cursor-pointer shadow-md"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Hero Image */}
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B0B0C]">
+        <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F4F6FA]">
           <img
             src={project.image}
             alt={project.title}
             className="w-full h-full object-cover"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#121214] via-transparent to-transparent opacity-90" />
+          <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-80" />
 
           {/* Top metadata */}
           <div className="absolute top-6 left-6 flex items-center gap-2">
-            <span className="px-3 py-1 rounded bg-[#0B0B0C]/80 backdrop-blur-md border border-[#26262B] text-xs font-mono-numbers text-[#CCFF00]">
+            <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-[#E2E8F0] text-xs font-mono-numbers text-[#059669] font-semibold shadow-xs">
               {project.category}
             </span>
-            <span className="px-3 py-1 rounded bg-[#0B0B0C]/80 backdrop-blur-md border border-[#26262B] text-xs font-mono-numbers text-[#858585]">
+            <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-[#E2E8F0] text-xs font-mono-numbers text-[#475569] shadow-xs">
               {project.year}
             </span>
           </div>
@@ -53,7 +53,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
         <div className="p-6 sm:p-10 space-y-8">
           <div>
             <div className="flex items-center justify-between gap-4">
-              <span className="text-xs uppercase tracking-widest text-[#858585] font-mono-numbers">
+              <span className="text-xs uppercase tracking-widest text-[#64748B] font-mono-numbers">
                 {project.clientIndustry}
               </span>
               {project.websiteUrl && (
@@ -61,36 +61,36 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                   href={project.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#1A1A1E] hover:bg-[#25252C] text-xs font-mono-numbers text-[#CCFF00] border border-[#26262B] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#EFF6FF] hover:bg-[#DBEAFE] text-xs font-mono-numbers text-[#1D4ED8] border border-[#BFDBFE] transition-colors font-semibold"
                 >
                   <span>{project.websiteUrl.replace('https://', '').replace(/\/$/, '')}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
             </div>
-            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#F5F5F5] mt-2">
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight text-[#0F172A] mt-2">
               {project.title}
             </h2>
-            <p className="text-[#858585] text-base sm:text-lg leading-relaxed mt-4 font-light">
+            <p className="text-[#475569] text-base sm:text-lg leading-relaxed mt-4">
               {project.fullDescription}
             </p>
           </div>
 
           {/* Quantified Business Results */}
-          <div className="p-6 rounded-xl bg-[#0B0B0C] border border-[#222227]">
-            <span className="text-xs uppercase tracking-widest text-[#CCFF00] font-mono-numbers font-semibold block mb-4">
+          <div className="p-6 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0]">
+            <span className="text-xs uppercase tracking-widest text-[#059669] font-mono-numbers font-semibold block mb-4">
               Verified Meta Campaign Performance
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {project.results.map((res) => (
                 <div key={res.label}>
-                  <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#F5F5F5] font-mono-numbers">
+                  <div className="font-display font-extrabold text-2xl sm:text-3xl text-[#0F172A] font-mono-numbers">
                     {res.value}
                   </div>
-                  <div className="text-xs font-semibold text-[#FF1E38] mt-1">
+                  <div className="text-xs font-semibold text-[#E60023] mt-1">
                     {res.label}
                   </div>
-                  <div className="text-[11px] text-[#858585] mt-0.5">
+                  <div className="text-[11px] text-[#64748B] mt-0.5">
                     {res.context}
                   </div>
                 </div>
@@ -100,20 +100,20 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
           {/* Challenge & Solution Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="p-6 rounded-xl bg-[#17171B] border border-[#26262B]">
-              <span className="text-xs uppercase tracking-widest text-[#FF1E38] font-bold block mb-2">
+            <div className="p-6 rounded-xl bg-[#FFF1F2]/60 border border-[#FECDD3]">
+              <span className="text-xs uppercase tracking-widest text-[#E60023] font-bold block mb-2">
                 The Core Challenge
               </span>
-              <p className="text-sm text-[#858585] leading-relaxed">
+              <p className="text-sm text-[#475569] leading-relaxed">
                 {project.challenge}
               </p>
             </div>
 
-            <div className="p-6 rounded-xl bg-[#17171B] border border-[#26262B]">
-              <span className="text-xs uppercase tracking-widest text-[#CCFF00] font-bold block mb-2">
+            <div className="p-6 rounded-xl bg-[#ECFDF5]/60 border border-[#A7F3D0]">
+              <span className="text-xs uppercase tracking-widest text-[#059669] font-bold block mb-2">
                 The Performize Strategy
               </span>
-              <p className="text-sm text-[#858585] leading-relaxed">
+              <p className="text-sm text-[#475569] leading-relaxed">
                 {project.solution}
               </p>
             </div>
@@ -121,14 +121,14 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
 
           {/* Services Deployed */}
           <div>
-            <span className="text-xs uppercase tracking-widest text-[#F5F5F5] font-semibold block mb-3">
+            <span className="text-xs uppercase tracking-widest text-[#0F172A] font-semibold block mb-3">
               Disciplines Deployed
             </span>
             <div className="flex flex-wrap gap-2">
               {project.services.map((s) => (
                 <span
                   key={s}
-                  className="px-3 py-1.5 rounded-lg bg-[#1A1A1E] border border-[#26262B] text-xs text-[#F5F5F5] font-medium"
+                  className="px-3 py-1.5 rounded-lg bg-[#F4F6FA] border border-[#E2E8F0] text-xs text-[#0F172A] font-medium"
                 >
                   {s}
                 </span>
@@ -137,14 +137,14 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           </div>
 
           {/* Bottom Action */}
-          <div className="pt-6 border-t border-[#1F1F24] flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="pt-6 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-center justify-between gap-4">
             <a
               href={createWhatsAppUrl(`Hi Arman, I reviewed your Meta Ads case study for ${project.title}. I'd like to discuss scaling my brand with a similar approach.`)}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-[#0B0B0C] font-display font-black text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(37,211,102,0.3)]"
+              className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white font-display font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-[0_6px_18px_rgba(22,163,74,0.25)]"
             >
-              <MessageCircle className="w-4 h-4 fill-[#0B0B0C]" />
+              <MessageCircle className="w-4 h-4 fill-white" />
               <span>Discuss on WhatsApp</span>
             </a>
             <button
@@ -152,7 +152,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
                 onClose();
                 onEnquireForProject(project.title);
               }}
-              className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#E60023] hover:bg-[#FF1E38] text-white font-display font-bold text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(230,0,35,0.4)] cursor-pointer"
+              className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#E60023] hover:bg-[#C8001E] text-white font-display font-bold text-xs uppercase tracking-wider transition-all duration-300 flex items-center justify-center gap-2 shadow-[0_6px_18px_rgba(230,0,35,0.28)] cursor-pointer"
             >
               <span>Build Strategy Like This</span>
               <ArrowUpRight className="w-4 h-4" />

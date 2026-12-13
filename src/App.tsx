@@ -56,7 +56,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0B0C] text-[#F5F5F5] relative selection:bg-[#E60023] selection:text-white">
+    <div className="min-h-screen bg-[#FAFAFC] text-[#0F172A] relative selection:bg-[#E60023] selection:text-white">
       {/* Desktop magnetic custom cursor */}
       <CustomCursor />
 
@@ -112,7 +112,7 @@ export default function App() {
         )}
 
         {currentPage === 'insights' && (
-          <div className="pt-28 bg-[#0B0B0C] min-h-screen">
+          <div className="pt-28 bg-[#FAFAFC] min-h-screen">
             <MetaInsightsSection />
             <ROICalculatorSection />
             <CTASection onStartProject={() => handleOpenEnquiry()} />
