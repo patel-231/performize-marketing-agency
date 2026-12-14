@@ -1,65 +1,171 @@
-# Performize Marketing Agency — Digital Experience
+Performize Marketing Agency
 
-A creative digital marketing agency website built with React 19, TypeScript, Vite, Tailwind CSS v4, and GSAP motion design.
+Transforming Businesses Through Digital Marketing, Technology & Creativity.
 
-## Features
+Performize Marketing Agency is a digital growth and creative technology agency that helps businesses establish their online presence, attract potential customers, build stronger brands, and grow through modern digital solutions.
 
-- **Distinctive Brand Identity:** Obsidian (`#0B0B0C`), Crimson Red (`#E60023`), and Electric Yellow (`#CCFF00`) aesthetic with custom ascending skyscraper brand emblem.
-- **GSAP & Motion Choreography:** Staggered headline entrance, interactive cursor, and fluid micro-interactions.
-- **Comprehensive Page Architecture:**
-  - `Home`: High-impact hero, brand manifesto, selected case studies, 9-discipline capabilities matrix, operational philosophy, 4-phase agile blueprint, competitive moats, and final CTA.
-  - `Work`: Portfolio archive with category filtering and deep case study inspection.
-  - `Services`: Detailed breakdown of all 9 core services with deliverables and KPIs.
-  - `About`: Vision, creative approach, and architectural symbolism.
-  - `Contact`: Multi-service project brief intake, WhatsApp direct link, email CTA, and 2-hour SLA response guarantee.
-- **Deployment Ready:** Pre-configured with `vercel.json` for zero-configuration Vite SPA deployment on Vercel.
+We combine marketing strategy, creative content, website development, advertising, and AI-powered automation to help businesses compete and grow in today's digital world.
 
 ---
 
-## Deploy to Vercel via GitHub
+About Us
 
-### Option 1: Via Vercel Web Dashboard (Recommended)
+At Performize, we believe every business deserves a powerful digital presence.
 
-1. Push this repository to your GitHub account:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: Performize Agency website"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/performize-agency.git
-   git push -u origin main
-   ```
-2. Log in to [Vercel](https://vercel.com).
-3. Click **"Add New..."** → **"Project"**.
-4. Select your `performize-agency` GitHub repository.
-5. Vercel automatically detects the Vite framework with the pre-configured settings:
-   - **Framework Preset:** `Vite`
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-   - **Install Command:** `npm install`
-6. Click **Deploy**. Your site will be live on a `*.vercel.app` URL with automatic continuous deployments on every `git push`.
+Whether you are a startup, small business, local brand, entrepreneur, or established company, we help turn your business goals into practical digital strategies.
 
-### Option 2: Via Vercel CLI
+Our focus is not just on creating attractive designs or running advertisements. We aim to build complete digital solutions that help businesses reach the right audience, generate opportunities, improve customer engagement, and strengthen their brand identity.
 
-```bash
-npm i -g vercel
-vercel
-```
+Our approach combines:
+
+- Strategic thinking
+- Creative execution
+- Modern technology
+- Data-driven marketing
+- Business-focused solutions
+
+Our Services
+
+We provide a range of digital services under one roof.
+
+1. Digital Marketing
+
+- Digital marketing strategy
+- Social media marketing
+- Online brand positioning
+- Marketing campaign management
+- Audience targeting and engagement
+
+2. Paid Advertising
+
+- Meta Ads (Facebook & Instagram)
+- Google Ads
+- Lead generation campaigns
+- Campaign optimization
+- Advertising strategy
+
+3. Website Development
+
+- Business websites
+- Landing pages
+- Portfolio websites
+- E-commerce websites
+- Responsive website development
+- Website redesign and optimization
+
+4. Social Media Management
+
+- Social media account management
+- Content planning
+- Post and carousel design
+- Reels and short-form content
+- Brand consistency
+
+5. Video Editing & Creative Production
+
+- Promotional videos
+- Social media reels
+- Business advertisements
+- Product videos
+- Professional video editing
+
+6. Branding & Design
+
+- Logo and brand identity
+- Marketing creatives
+- Visual identity development
+- Promotional graphics
+- Brand design systems
+
+7. AI Automation & Chatbots
+
+- AI-powered chatbots
+- Business workflow automation
+- Automated customer communication
+- Lead management automation
+- Smart business solutions
+
+8. Lead Generation & CRM
+
+- Potential customer acquisition
+- Lead capture systems
+- CRM integration
+- Lead organization and tracking
+- Customer follow-up workflows
 
 ---
 
-## Local Development
+Who We Work With
 
-```bash
-# Install dependencies
-npm install
+We aim to support businesses across different industries, including:
 
-# Start local development server
-npm run dev
+- Startups and entrepreneurs
+- Small and medium-sized businesses
+- Local shops and retailers
+- E-commerce brands
+- Personal brands and creators
+- Service-based businesses
+- Growing companies and established organizations
 
-# Run production build
-npm run build
+Our solutions can be adapted to different business sizes, industries, and marketing objectives.
 
-# Preview production build locally
-npm run preview
-```
+---
+
+Why Performize?
+
+We believe digital growth requires more than just marketing.
+
+One Agency. Multiple Digital Solutions.
+
+- All-in-One Approach: Marketing, development, creative design, and automation in one place.
+- Modern Solutions: Using current technologies and digital platforms.
+- Creative Thinking: Building distinctive brand experiences and marketing materials.
+- Business-Focused: Understanding business objectives before recommending solutions.
+- Scalable Strategies: Solutions designed to adapt as businesses grow.
+- Technology + Creativity: Combining technical capabilities with creative execution.
+
+---
+
+Our Mission
+
+To empower businesses with accessible, creative, and technology-driven digital solutions that help them build their identity, reach more customers, and achieve sustainable growth.
+
+Our Vision
+
+To become a trusted digital growth partner for businesses by combining marketing, innovation, creativity, and technology into one powerful ecosystem.
+
+---
+
+How We Work
+
+Our general workflow follows five stages:
+
+1. Understand – Learn about your business, audience, goals, and challenges.
+2. Plan – Develop a suitable digital strategy and execution plan.
+3. Create – Build the required websites, campaigns, content, and digital solutions.
+4. Launch – Deploy and implement the approved solutions.
+5. Optimize – Review performance and identify opportunities for improvement.
+
+---
+
+Let's Build Something Powerful.
+
+Your business has potential. Let's build the digital presence and strategy to take it further.
+
+Performize Marketing Agency
+
+Think Digital. Create Impact. Perform Better.
+
+Connect With Us
+
+- Website: [Add your website URL]
+- Email: [Add your business email]
+- WhatsApp: [Add your WhatsApp contact]
+- Instagram: [Add your Instagram profile]
+- GitHub: [Add your GitHub profile]
+
+---
+
+© 2026 Performize Marketing Agency. All Rights Reserved.
+
+This repository contains the official digital presence and related project resources of Performize Marketing Agency.
